@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>👁️ NOVUS ORDO</title>
+    
+    <!-- FAVICON EMOJI -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👁️</text></svg>">
+
+    <!-- MONETAG VERIFICATION -->
+    <meta name="monetag" content="7dac48bf75e68dbcc386167ddbfac337">
+
+    <!-- SOCIAL METADATA -->
+    <meta property="og:title" content="Debt Clicker" />
+    <meta property="og:description" content="Accumulate debt and control the simulation." />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+      === ADINPLAY SETUP (RECOMMENDED FOR CONTROL) ===
+      Si tu t'inscris sur adinplay.com, décommente les lignes ci-dessous 
+      et remplace 'YOUR_PARTNER_ID' par l'ID qu'ils te donneront.
+      C'est la régie qui permet de mettre les pubs EXACTEMENT où tu veux.
+    -->
+    <!--
+    <script>
+    var aiptag = aiptag || {};
+    aiptag.cmd = aiptag.cmd || [];
+    aiptag.cmd.display = aiptag.cmd.display || [];
+    aiptag.cmd.player = aiptag.cmd.player || [];
+    aiptag.gdprShowConsentTool = true;
+    </script>
+    <script async src="//api.adinplay.com/libs/aiptag/pub/YOUR_PARTNER_ID/tag.min.js"></script>
+    -->
+
+    <style>
+      :root {
+        --matrix-green: #00ff41;
+        --dark-green: #0d1a0d;
+        --gold: #d4af37;
+        --void: #020202;
+      }
+      
+      body {
+        font-family: 'Roboto Mono', monospace;
+        background-color: var(--void);
+        color: #e2e8f0;
+        overflow-x: hidden;
+        user-select: none;
+      }
+
+      h1, h2, h3, .serif-font {
+        font-family: 'Cinzel', serif;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1a3320;
+        border: 1px solid var(--matrix-green);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--matrix-green);
+      }
+      
+      .crt::before {
+        content: " ";
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+        z-index: 50;
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+      }
+
+      .pyramid-btn {
+        transition: transform 0.05s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+        transform-style: preserve-3d;
+      }
+      .pyramid-btn:active {
+        transform: scale(0.90) !important;
+        filter: drop-shadow(0 0 50px rgba(212, 175, 55, 1)) brightness(1.2);
+      }
+      
+      .shake {
+        animation: shake 0.2s cubic-bezier(.36,.07,.19,.97) both;
+      }
+      @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+      }
+
+      @keyframes ripple {
+        0% { transform: scale(0.8); opacity: 1; border-width: 10px; }
+        100% { transform: scale(2.5); opacity: 0; border-width: 0px; }
+      }
+      .shockwave {
+        position: absolute;
+        border-radius: 50%;
+        border: 2px solid var(--gold);
+        box-shadow: 0 0 20px var(--gold);
+        animation: ripple 0.6s ease-out forwards;
+        pointer-events: none;
+        z-index: 15;
+      }
+
+      @keyframes helix-spin {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(360deg); }
+      }
+      .animate-helix {
+        animation: helix-spin 60s linear infinite;
+        transform-style: preserve-3d;
+      }
+
+      @keyframes data-flow {
+        0% { transform: translateX(100%); opacity: 0; scale: 0.5; }
+        20% { opacity: 1; scale: 1.5; }
+        100% { transform: translateX(0%); opacity: 0; scale: 0.2; }
+      }
+      .data-packet {
+        position: absolute;
+        top: 50%;
+        width: 6px;
+        height: 3px;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 0 5px currentColor;
+        transform: translateY(-50%);
+        animation: data-flow linear infinite;
+      }
+
+      @keyframes shoot-center {
+        0% { transform: translate(0, 0) scale(0.8); opacity: 0; }
+        10% { opacity: 1; transform: translate(0, 0) scale(1.5); }
+        100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+      }
+      
+      @keyframes tumble {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .projectile {
+        position: absolute;
+        width: 30px; 
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 25;
+        pointer-events: none;
+        animation: shoot-center 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        filter: drop-shadow(0 0 5px currentColor);
+      }
+      
+      .projectile-inner {
+        animation: tumble 0.4s linear infinite;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      @keyframes ticker {
+        0% { transform: translate3d(100%, 0, 0); }
+        100% { transform: translate3d(-100%, 0, 0); }
+      }
+      .animate-ticker {
+        animation: ticker 40s linear infinite;
+      }
+      .animate-ticker:hover {
+        animation-play-state: paused;
+      }
+
+      .excel-grid {
+        background-image: 
+          linear-gradient(#e5e7eb 1px, transparent 1px),
+          linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+        background-size: 100px 30px;
+        background-color: #fff;
+      }
+
+      @keyframes float-y {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-5px); }
+      }
+      .asset-icon {
+        animation: float-y 3s ease-in-out infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
